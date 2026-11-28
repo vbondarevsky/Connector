@@ -22,7 +22,7 @@ Main library features:
 - Submitting form data (form fields and files), `multipart/form-data`
 - `GZip` compressed response support
 - `GZip` request body compression
-- `Basic`, `Digest` and `AWS4-HMAC-SHA256` authentification
+- `Basic`, `Bearer`, `Digest` and `AWS4-HMAC-SHA256` authentification
 - Auto resolution of redirections
 - Cookies setting and getting
 - Session with state persistance across requests (cookies, authentification и пр.)
@@ -225,9 +225,9 @@ Result = HTTPConnector.AsBinaryData(HTTPConnector.Get("http://httpbin.org/image/
 ```
 
 ### Reading XML response as XDTO 
-Method `КакXDTO` converts XML response into `XDTOObject`.
+Method `AsXDTO` converts XML response into `XDTOObject`.
 ```bsl
-Result = HTTPConnector.КакXDTO(Response);
+Result = HTTPConnector.AsXDTO(Response);
 ```
 
 ## Request body GZip-encoding
@@ -274,6 +274,13 @@ Result = HTTPConnector.GetJson(
 or in `URL`
 ```bsl
 Result = HTTPConnector.GetJson("https://user:pass@httpbin.org/basic-auth/user/pass");
+```
+
+## Bearer-authentification
+
+Bearer-authentification parameters can be set in `AdditionalParameters.Authentication` parameter. In this case `Type` must be set to the value `Bearer` and property `Token` must be filled.
+```bsl
+Authentication = New Structure("Token, Type", "exampleBearerToken_abc1234", "Bearer");
 ```
 
 ## Digest-authentification
