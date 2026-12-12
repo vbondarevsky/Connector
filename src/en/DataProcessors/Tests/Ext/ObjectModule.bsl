@@ -24,6 +24,7 @@ Function TestsList() Export
 	If TestConnectionViaProxy Then
 		Tests.Add("Test_ConnectionViaProxy");
 	EndIf;
+	Tests.Add("Test_ProxyFromSession");
 	If TestReceivingReleasesListFrom1CSite Then
 		Tests.Add("Test_ReceivingReleasesListFrom1CSite");
 	EndIf;
@@ -327,6 +328,25 @@ Procedure Test_ConnectionViaProxy() Export
 	HTTPConnector.GetJson("http://httpbin.org/headers", Undefined, New Structure("Proxy", Proxy));
 
 EndProcedure
+
+Procedure Test_ProxyFromSession() Export
+
+	Session = HTTPConnector.NewSession();
+	Proxy = New InternetProxy;
+	Proxy.Set("http", "127.0.0.1", 1);
+	Session.Proxy = Proxy;
+
+	ConnectionError = False;
+	Try
+		HTTPConnector.Get("http://httpbin.org/headers", Undefined, Undefined, Session);
+	Except
+		ConnectionError = True;
+	EndTry;
+
+	AssertEquals(ConnectionError, True);
+
+EndProcedure
+
 
 Procedure Тест_JsonWritingSettings() Export
 	

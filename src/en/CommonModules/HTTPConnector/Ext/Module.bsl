@@ -1048,7 +1048,7 @@ Function CallHTTPMethod(Session, Method, URL, AdditionalParameters)
 
 	PreparedRequest = PrepareRequest(Session, Method, URL, AdditionalParameters);
 
-	ConnectionSettings = ConnectionSettings(Method, URL, AdditionalParameters);
+	ConnectionSettings = ConnectionSettings(Method, URL, AdditionalParameters, Session);
 
 	Response = SendRequest(Session, PreparedRequest, ConnectionSettings);
 
@@ -1129,13 +1129,13 @@ Procedure RemoveHeaders(Headers, HeadersListAsString)
 
 EndProcedure
 
-Function ConnectionSettings(Method, URL, AdditionalParameters)
+Function ConnectionSettings(Method, URL, AdditionalParameters, Session)
 
 	AllowRedirect =
 		ValueByKey(AdditionalParameters, "AllowRedirect", Upper(Method) <> "HEAD");
 	VerifySSL = ValueByKey(AdditionalParameters, "VerifySSL", True);
 	ClientSSLCertificate = ValueByKey(AdditionalParameters, "ClientSSLCertificate");
-	Proxy = ValueByKey(AdditionalParameters, "Proxy", ProxyByDefault(URL));
+	Proxy = SelectValue(ValueByKey(AdditionalParameters, "Proxy"), Session, "Proxy", ProxyByDefault(URL));
 	MaximumNumberOfRetries = ValueByKey(AdditionalParameters, "MaximumNumberOfRetries", 0);
 	ToRetryForStatusesCodes =
 		ValueByKey(AdditionalParameters, "ToRetryForStatusesCodes", Undefined);
